@@ -1,8 +1,12 @@
 """Gets Navidrome (navidrome.org, GPL) once, straight from its makers, checks that it is exactly the file we know, and then steps aside for it."""
-import hashlib, os, shutil, socket, subprocess, tarfile, threading, time, urllib.request
+import hashlib, os, shutil, socket, struct, subprocess, sys, tarfile, threading, time, urllib.request
 from kit import DATA, App, Stop, fetch
-VERSION, SIZE, SUM = "0.66.0", 25367004, "77e89e7fd71f4c0f834b79856418b836bceae17e928dec7ac0b62b5cb944c37e"
-URL = f"https://github.com/navidrome/navidrome/releases/download/v{VERSION}/navidrome_{VERSION}_linux_armv7.tar.gz"
+VERSION, small = "0.66.0", struct.calcsize("P") == 4  # a 32-bit system on a 64-bit processor needs the 32-bit version
+BUILD = {"aarch64": "armv7" if small else "arm64", "arm64": "arm64", "armv7l": "armv7", "armv8l": "armv7", "x86_64": "386" if small else "amd64"}.get(os.uname().machine, "")
+SIZE, SUM = {"armv7": (25367004, "77e89e7fd71f4c0f834b79856418b836bceae17e928dec7ac0b62b5cb944c37e"), "arm64": (25373921, "d22225d6ecc7d2783cb00c827d8d4a302b71602beb8df1209b2339ad3f18905e"),
+    "amd64": (27063706, "97e01f314a3539e3a9d6d5872180a41a51aa1de027aa9ba336fb7bedd0a9d916"), "386": (25755860, "36068be6c8e6bddcc50390cf68e9a7415687093d158cf14b9451b2b1b14f466c")}.get(BUILD, (0, ""))
+if not SIZE: sys.exit(f"There is no version of Navidrome for the processor of this computer ({os.uname().machine}).")
+URL = f"https://github.com/navidrome/navidrome/releases/download/v{VERSION}/navidrome_{VERSION}_linux_{BUILD}.tar.gz"
 app, AT, OWNER = App("Navidrome"), DATA / f"navidrome-{VERSION}", DATA / "owner"; now = {"done": 0, "size": SIZE, "error": ""}
 def get():
     part = DATA / "navidrome.part"; have, sign = 0, hashlib.sha256()

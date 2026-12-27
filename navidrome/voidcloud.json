@@ -1,3 +1,3 @@
-{"title":"Navidrome","about":"Your music, streamed to any phone.","version":3,"one":true,"reads":"Music","settings":[],
+{"title":"Navidrome","about":"Your music, streamed to any phone.","version":4,"one":true,"reads":"Music","settings":[],
  "store": {"by": "The Navidrome project", "web": true, "needs": "Only once, to get the program (25 MB)", "memory": "About 50 to 100 MB", "points": ["Your own music in a player made for large collections", "Playlists, favourites and smart mixes for each person", "Works with phone apps such as Substreamer and Symfonium", "Finds new songs by itself"]}
 }

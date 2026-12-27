@@ -1,8 +1,17 @@
 """For apps other people make: gets a program once, straight from its makers, checks that it is exactly the one we know, and then steps aside for it.
 Its files live in the app's data folder. People see a page with the progress until then. See freshrss/main.py for an example."""
-import hashlib, os, re, shutil, socket, subprocess, sys, tarfile, threading, time
+import hashlib, os, re, shutil, socket, struct, subprocess, sys, tarfile, threading, time
 from pathlib import Path
 from kit import DATA, HERE, App, Stop, fetch
+
+def machine():
+    """What programs for this computer are built for. A 32-bit system on a 64-bit processor counts as what the system is."""
+    m = os.uname().machine; small = struct.calcsize("P") == 4
+    return {"aarch64": "armv7" if small else "arm64", "armv7l": "armv7", "armv8l": "armv7", "x86_64": "i386" if small else "x86_64"}.get(m, m)
+def pick(builds):
+    """builds: {"armv7": (address, size, SHA-256), ...}. Gives the one for this computer."""
+    if machine() not in builds: sys.exit(f"There is no version of this for the processor of this computer ({machine()}).")
+    return builds[machine()]
 
 class Official:
     """sum: SHA-256 of the file. inside: SHA-256 of what is in it (see mark), for source code that GitHub packs anew when asked.
