@@ -1,0 +1,3 @@
+{"title":"Books","about":"Read your e-books and comics anywhere.","version":2,"one":true,"sleep":true,"clients":true,"reads":"Books","settings":[],
+ "store": {"points": ["Reads EPUB, PDF and CBZ comics in the browser", "Everyone keeps their own place, on every device", "Day, night and paper colours, any letter size", "Reading apps on your phone get the same shelf (OPDS)"]}
+}

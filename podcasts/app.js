@@ -1,0 +1,22 @@
+import { api, q, el, head, section, item, button, ask, act, note, empty, date } from "/kit/ui.js";
+const view = document.getElementById("view"), body = el("div"), audio = el("audio", { controls: true, preload: "metadata" }), title = el("strong"), about = el("div", { className: "dim small", role: "status" }), speed = el("select", { ariaLabel: "Speed" }, ...[1, 1.25, 1.5, 1.75, 2].map(n => el("option", { value: n, textContent: n + "×" }))), bar = el("div", { className: "panel row nowplaying", hidden: true }, el("div", { className: "grow" }, title, about), audio, speed); let now = null, saved = 0;
+const mins = s => s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor(s / 60) % 60} min` : Math.max(1, Math.round(s / 60)) + " min"; speed.value = localStorage.speed || "1"; speed.onchange = () => { localStorage.speed = speed.value; audio.playbackRate = audio.defaultPlaybackRate = +speed.value; };
+view.append(head("Podcasts", button("Your podcasts", () => home())), bar, body);
+const keep = async () => { if (!now || !(audio.duration > 0) || !isFinite(audio.duration)) return; saved = Date.now(); now.e.at = [audio.currentTime, audio.duration]; await api("POST", `/shows/${now.show}/${now.e.id}/at`, JSON.stringify({ at: audio.currentTime, length: audio.duration })).catch(() => {}); };
+async function play(show, name, e) { await keep(); now = { show, e }; bar.hidden = false; title.textContent = e.title; about.textContent = "Connecting"; const from = e.at[0] < e.at[1] * .97 ? e.at[0] : 0; audio.src = `/play/${show}/${e.id}`; audio.onloadedmetadata = () => { if (from > 5) audio.currentTime = from; audio.playbackRate = +speed.value; }; audio.onplaying = () => { about.textContent = name; }; if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: e.title, artist: name }); await audio.play().catch(() => {}); }
+audio.ontimeupdate = () => { if (Date.now() - saved > 15000) keep(); }; audio.onpause = keep; audio.onended = keep; audio.onerror = () => { if (audio.getAttribute("src")) { about.textContent = "This episode can't be played right now."; } };
+async function home() {
+  const { shows } = await api("GET", "/shows"), words = el("input", { type: "search", className: "grow", placeholder: "Name or subject", ariaLabel: "Search", required: true }), go = el("button", { className: "main", textContent: "Search" }), form = el("form", { className: "row" }, words, go), found = el("div");
+  form.onsubmit = act(go, async () => {
+    const t = words.value.trim(), list = /^https?:\/\//.test(t) ? [{ title: t, by: "", url: t }] : (await api("GET", "/search" + q({ q: t }))).found;
+    found.replaceChildren(...(list.length ? list.map(p => { const i = item(p.title, button("Follow", async () => { const { id } = await api("POST", "/shows", JSON.stringify(p)); await open(id); }, "main")); i.querySelector(".name").append(el("div", { className: "dim small", textContent: p.by })); return i; }) : [empty("Nothing found. Try another word.")]));
+  });
+  body.replaceChildren(section("Your podcasts", ...(shows.length ? shows.map(s => { const i = item(button(s.title, () => open(s.id), "link")); i.querySelector(".name").append(el("div", { className: "dim small", textContent: s.by })); return i; }) : [empty("Search below and press Follow.")])), section("Find podcasts", form, found, el("p", { className: "dim small", textContent: "You can also paste the address of a podcast feed." })));
+}
+async function open(id, fresh) {
+  const s = await api("GET", `/shows/${id}` + (fresh ? "?fresh=1" : ""));
+  body.replaceChildren(section("", el("div", { className: "head" }, el("h2", { textContent: s.title }), button("Look for new episodes", () => open(id, true)), button("Stop following", async () => { if (await ask(`Stop following ${s.title}?`, "Stop following")) { await api("DELETE", "/shows/" + id); await home(); } })), ...(s.episodes.length ? s.episodes.map(e => {
+    const heard = e.at[1] && e.at[0] >= e.at[1] * .97, i = item(button(e.title, () => play(id, s.title, e), "link")); i.querySelector(".name").append(el("div", { className: "dim small", textContent: [e.when && date(e.when), e.length && mins(e.length), heard ? "Played" : e.at[0] > 5 && mins(e.at[1] - e.at[0]) + " left"].filter(Boolean).join(", ") }), el("details", {}, el("summary", { className: "dim small", textContent: "About" }), el("p", { className: "small", textContent: e.about || "Nothing written." }))); return i;
+  }) : [empty("No episodes yet.")])));
+}
+home().catch(e => note(e.message, true));

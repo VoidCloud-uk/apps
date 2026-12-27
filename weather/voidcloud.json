@@ -1,0 +1,3 @@
+{"title":"Weather","about":"The forecast for your places.","version":7,"sleep":true,"settings":[],
+ "store": {"web": true, "points": ["The next hours and days for each place", "As many places as you like", "Forecast by Open-Meteo.com"]}
+}

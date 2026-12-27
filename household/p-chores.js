@@ -1,0 +1,23 @@
+import { api, el, head, section, button, act, ask, note, empty, popup, ago } from "/kit/ui.js";
+export default (view, every, go) => {
+const body = el("div"), OFTEN = [[1, "Every day"], [2, "Every 2 days"], [3, "Every 3 days"], [7, "Every week"], [14, "Every 2 weeks"], [30, "Every 30 days"], [90, "Every 3 months"], [365, "Every year"], [0, "Only once"]];
+const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10), today = () => iso(new Date()), gap = d => Math.round((new Date(d + "T12:00") - new Date(today() + "T12:00")) / 86400000), often = n => OFTEN.find(o => o[0] === n)?.[1] || `Every ${n} days`;
+const when = d => { const n = gap(d); return n < -1 ? `${-n} days late` : n === -1 ? "1 day late" : n === 0 ? "Today" : n === 1 ? "Tomorrow" : n < 7 ? new Date(d + "T12:00").toLocaleDateString([], { weekday: "long" }) : new Date(d + "T12:00").toLocaleDateString([], { day: "numeric", month: "long" }); };
+let chores = [], seen = ""; view.append(head("Chores", button("New chore", () => edit(), "main")), body);
+async function load(force) { chores = (await api("GET", "/chores")).chores; const now = JSON.stringify(chores) + today(); if (now === seen && !force) return; seen = now; draw(); }
+function row(c) {
+  const turn = c.who[c.turn % c.who.length], last = c.log[0], n = c.due ? gap(c.due) : 0;
+  return el("div", { className: "item" }, el("div", { className: "name" }, button(c.text, () => edit(c), "link"), el("div", { className: "dim small", textContent: [often(c.every), last && `last done ${ago(last.at)}${last.turn || last.by ? " by " + (last.turn || last.by) : ""}`].filter(Boolean).join(", ") })), turn && el("span", { textContent: turn }), c.due && el("span", { className: "small " + (n < 0 ? "bad" : "dim"), textContent: when(c.due) }),
+    c.due && button("Done", async () => { await api("POST", `/chores/${c.id}/done`, JSON.stringify({ day: today() })); await load(true); const next = chores.find(x => x.id === c.id); note(next?.due ? `Next time: ${when(next.due).toLowerCase()}${next.who.length > 1 ? `, ${next.who[next.turn]}` : ""}` : "Done", false, ["Undo", async () => { await api("POST", `/chores/${c.id}/undo`); await load(true); }]); }, n <= 0 ? "main" : ""));
+}
+function draw() {
+  const by = (a, b) => a.due.localeCompare(b.due), now = chores.filter(c => c.due && gap(c.due) <= 0).sort(by), later = chores.filter(c => c.due && gap(c.due) > 0).sort(by), over = chores.filter(c => !c.due), score = {}, month = Date.now() / 1000 - 30 * 86400; for (const c of chores) for (const l of c.log) if (l.at > month && (l.turn || l.by)) score[l.turn || l.by] = (score[l.turn || l.by] || 0) + 1;
+  body.replaceChildren(...(chores.length ? [section("To do now", ...(now.length ? now.map(row) : [empty("Nothing. Everything is done.")])), later.length && section("Later", ...later.map(row)), over.length && section("Finished", ...over.map(row)), Object.keys(score).length > 1 && section("Done in the last 30 days", el("p", { textContent: Object.entries(score).sort((a, b) => b[1] - a[1]).map(([w, n]) => `${w} ${n}`).join(", ") }))].filter(Boolean) : [empty("No chores yet. Add one, such as Take out the bins, every week.")]));
+}
+function edit(c) {
+  const text = el("input", { required: true, maxLength: 120, value: c?.text || "" }), every = el("select", {}, ...OFTEN.map(([value, textContent]) => el("option", { value, textContent }))), due = el("input", { type: "date", required: true, value: c?.due || today() }), who = el("input", { maxLength: 400, value: (c?.who || []).join(", "), placeholder: "Such as Anna, Ben" }), ok = el("button", { className: "main", textContent: "Save" }); every.value = c ? c.every : 7;
+  const f = el("form", { className: "gap" }, el("label", { className: "field" }, "What", text), el("label", { className: "field" }, "How often", every), el("label", { className: "field" }, c ? "Next time" : "First time", due), el("label", { className: "field" }, "Who takes turns, separated by commas. May stay empty", who), el("div", { className: "row end" }, c && button("Delete", async () => { close(); if (await ask(`Delete ${c.text}? This can't be undone.`, "Delete")) { await api("DELETE", "/chores/" + c.id); await load(true); } }, "danger"), ok)), close = popup(c ? "Change chore" : "New chore", f); close.box.classList.add("small-popup"); text.focus();
+  f.onsubmit = act(ok, async () => { await api(c ? "PUT" : "POST", "/chores" + (c ? "/" + c.id : ""), JSON.stringify({ text: text.value, every: +every.value, due: due.value, who: who.value.split(",").map(w => w.trim()).filter(Boolean) })); close(); await load(true); });
+}
+load(true).catch(e => note(e.message, true)); every(6000, load);
+};

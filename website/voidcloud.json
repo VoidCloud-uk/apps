@@ -1,0 +1,3 @@
+{"title":"Website","about":"Your own website, for everyone at home.","version":7,"sleep":true,"settings":[],"access":"public","home":"/manage","private":"/manage",
+ "store": {"points": ["Upload pages one by one, or a whole site as a zip", "Everybody on your network can see it without a login", "Only people with an account can change it"]}
+}

@@ -1,0 +1,3 @@
+{"title":"Radio","about":"Thousands of stations.","version":7,"sleep":true,"settings":[],
+ "store": {"web": true, "points": ["Search by name, country or kind of music", "Keep your own list of stations", "Plays on while you use the rest of VoidCloud"]}
+}

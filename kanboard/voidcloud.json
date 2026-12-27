@@ -1,0 +1,3 @@
+{"title":"Kanboard","about":"Projects and tasks on a board.","version":2,"one":true,"sleep":true,"tool":"php","settings":[],
+ "store": {"by": "The Kanboard project", "needs": "Only once, to get the program (4 MB)", "memory": "About 30 MB while used, nothing asleep", "points": ["Boards with columns, cards, colours and due dates", "Share a project, and see who does what", "Subtasks, comments, files and links on every card", "Calendar and charts, and rules that move cards by themselves"]}
+}

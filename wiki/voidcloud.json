@@ -1,0 +1,3 @@
+{"title":"Offline library","about":"Wikipedia and more, without internet.","version":3,"one":true,"tool":"kiwix","settings":[],
+ "store": {"by": "Kiwix, with books from Wikipedia and others", "web": true, "needs": "The internet to get books. Reading works without it", "points": ["All of Wikipedia, in many languages", "Dictionaries, travel guides, textbooks and classic books", "Downloads carry on by themselves", "Everybody at home can read and search it"]}
+}

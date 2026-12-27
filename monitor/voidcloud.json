@@ -1,0 +1,3 @@
+{"title":"Monitor","about":"Get an alert when something goes down.","version":7,"settings":[{"key":"PUSH_URL","label":"Send alerts to (optional)","help":"An address from the free ntfy app, such as https://ntfy.sh/a-long-secret-name. Alerts then pop up on your phone."}],
+ "store": {"web": true, "points": ["Checks every minute whether things answer", "Shows how long something was down", "Can send an alert to your phone"]}
+}

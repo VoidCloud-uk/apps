@@ -1,0 +1,3 @@
+{"title":"FreshRSS","about":"All the news and blogs you follow, in one place.","version":2,"one":true,"tool":"php","settings":[],
+ "store": {"by": "The FreshRSS project", "web": true, "memory": "About 30 MB", "points": ["Follows news sites, blogs and YouTube channels", "Everyone has their own list, folders and favourites", "New articles come in every half hour", "Dark and light themes, search, and keyboard shortcuts"]}
+}

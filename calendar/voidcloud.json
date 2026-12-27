@@ -1,0 +1,3 @@
+{"title":"Calendar & Contacts","about":"Events, tasks and people, in step with every phone.","version":3,"one":true,"sleep":true,"clients":true,"tool":"radicale","settings":[],
+ "store": {"by": "Radicale, with a page by VoidCloud", "needs": "Only once, to get Radicale from Debian (about 1 MB)", "memory": "About 40 MB while used, nothing asleep", "points": ["Works with the calendar and contacts already on your iPhone, Android or Mac", "A calendar of your own, and a Family one that everybody shares", "Tasks that show up in Reminders on your iPhone, with days, repeats and lists", "Brings in .ics and .vcf files from Google, Apple or Outlook"]}
+}

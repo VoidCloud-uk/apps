@@ -1,0 +1,10 @@
+{
+ "needs": "2.23.0",
+ "front": ["freshrss", "kanboard", "dokuwiki", "ntfy", "navidrome", "minecraft", "wiki", "calendar", "books"],
+ "shelves": [
+  ["media", "Play, films and music", ["navidrome", "minecraft", "tv", "torrents", "radio", "podcasts"]],
+  ["daily", "Every day", ["freshrss", "kanboard", "dokuwiki", "calendar", "books", "wiki", "household", "weather"]],
+  ["files", "Files and sharing", ["netdrive", "website"]],
+  ["network", "Your network", ["ntfy", "cameras", "monitor", "adblock", "tailscale", "netbird", "vpn"]]
+ ]
+}

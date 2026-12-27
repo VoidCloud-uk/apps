@@ -1,0 +1,3 @@
+{"title":"DokuWiki","about":"Notes and guides that everyone at home can write.","version":2,"one":true,"sleep":true,"tool":"php","settings":[],
+ "store": {"by": "The DokuWiki project", "needs": "Only once, to get the program (4 MB)", "memory": "About 30 MB while used, nothing asleep", "points": ["Write notes, how-tos and lists together", "Every old version of a page is kept", "Pictures and files in the pages, and fast search", "Hundreds of add-ons and designs, under Admin"]}
+}
