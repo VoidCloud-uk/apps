@@ -1,0 +1,29 @@
+{
+ "title": "Jellyfin",
+ "about": "Your films, series and music on every screen.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 1800,
+  "cores": 2
+ },
+ "access": "public",
+ "tool": "media",
+ "reads": "Media",
+ "settings": [],
+ "store": {
+  "by": "The Jellyfin project",
+  "needs": "For the program (170 MB), and pictures and texts about films",
+  "memory": "300 MB and up, more while it changes a film",
+  "points": [
+   "Posters, descriptions and subtitles for your own films and series",
+   "Apps for TVs, phones, Kodi and Chromecast",
+   "Goes on where you stopped, for each person",
+   "Changes films to fit the screen while they play"
+  ]
+ }
+}

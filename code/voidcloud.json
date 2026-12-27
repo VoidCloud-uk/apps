@@ -1,0 +1,27 @@
+{
+ "title": "VS Code",
+ "about": "The full code editor, in your browser.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 1800,
+  "cores": 2
+ },
+ "access": "admins",
+ "settings": [],
+ "store": {
+  "by": "Coder, from Microsoft's open code",
+  "needs": "For the program (225 MB) and extensions",
+  "memory": "300 MB to 1 GB",
+  "points": [
+   "The real VS Code, with a terminal on this computer",
+   "Extensions, search, Git and themes",
+   "The same open files on every device",
+   "Only admins can open it at first"
+  ]
+ }
+}

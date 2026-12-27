@@ -6,6 +6,6 @@ export function getting(title) {
     let s; try { s = await api("GET", "/state"); } catch { box.replaceChildren(empty("Starting")); setTimeout(() => location.replace("/"), 2500); return; }
     if (typeof s?.doing !== "string") { location.replace("/"); return; }
     const moving = el("span", { className: "meter moving" }, el("i"));
-    box.replaceChildren(...(s.error ? [el("p", { textContent: `It didn't work: ${s.error}` }), el("p", { className: "dim small", textContent: "It tries again by itself." })] : s.doing === "get" ? [el("p", { textContent: `Getting ${title} from its makers. This happens once.` }), meter(s.done / s.size, "Download"), el("p", { className: "dim small", textContent: `${bytes(s.done)} of ${bytes(s.size)}` })] : [el("p", { textContent: s.doing === "unpack" ? "Unpacking" : "Starting for the first time" }), moving])); setTimeout(look, 1000);
+    box.replaceChildren(...(s.error ? [el("p", { textContent: `It didn't work: ${s.error}` }), el("p", { className: "dim small", textContent: "It tries again by itself." })] : s.doing === "get" ? [el("p", { textContent: `Getting ${title} from its makers. This happens once.` }), meter(s.done / s.size, "Download"), el("p", { className: "dim small", textContent: `${bytes(s.done)} of ${bytes(s.size)}` })] : [el("p", { textContent: { unpack: "Unpacking", prepare: "Getting its parts. This can take a few minutes", usb: "Plug in the stick, then choose it under Settings, USB on the page of this app" }[s.doing] || "Starting for the first time" }), moving])); setTimeout(look, 1000);
   })();
 }

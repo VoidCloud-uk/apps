@@ -1,10 +1,12 @@
 {
- "needs": "2.23.0",
- "front": ["freshrss", "kanboard", "dokuwiki", "ntfy", "navidrome", "minecraft", "wiki", "calendar", "books"],
+ "needs": "2.25.0",
+ "front": ["jellyfin", "gitea", "freshrss", "kanboard", "dokuwiki", "ntfy", "navidrome", "minecraft", "wiki", "calendar", "books"],
  "shelves": [
-  ["media", "Play, films and music", ["navidrome", "minecraft", "tv", "torrents", "radio", "podcasts"]],
-  ["daily", "Every day", ["freshrss", "kanboard", "dokuwiki", "calendar", "books", "wiki", "household", "weather"]],
+  ["media", "Play, films and music", ["jellyfin", "navidrome", "minecraft", "tv", "torrents", "radio", "podcasts"]],
+  ["daily", "Every day", ["freshrss", "kanboard", "dokuwiki", "stirling", "calendar", "books", "wiki", "household", "weather"]],
   ["files", "Files and sharing", ["netdrive", "website"]],
-  ["network", "Your network", ["ntfy", "cameras", "monitor", "adblock", "tailscale", "netbird", "vpn"]]
+  ["home", "Your home", ["zigbee", "octoprint", "cameras"]],
+  ["make", "Code and automation", ["gitea", "code", "nodered"]],
+  ["network", "Your network", ["ntfy", "monitor", "adblock", "tailscale", "netbird", "vpn"]]
  ]
 }

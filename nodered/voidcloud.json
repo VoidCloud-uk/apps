@@ -1,0 +1,28 @@
+{
+ "title": "Node-RED",
+ "about": "Connect devices and services by drawing lines.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 900,
+  "cores": 1
+ },
+ "access": "admins",
+ "usb": "serial",
+ "settings": [],
+ "store": {
+  "by": "The OpenJS Foundation",
+  "needs": "For its parts (100 MB) and what your flows use",
+  "memory": "About 120 MB",
+  "points": [
+   "Draw what should happen when",
+   "Lights, sensors, web pages, alerts and thousands more",
+   "Reads and drives things in the USB port",
+   "Works together with Zigbee2MQTT"
+  ]
+ }
+}

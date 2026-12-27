@@ -1,0 +1,52 @@
+name: Test
+on:
+  push:
+    branches: [main, next]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  locks:  # which exact packages the apps written in JavaScript use. Written anew when npm.json changed
+    runs-on: ubuntu-24.04
+    outputs:
+      sha: ${{ steps.done.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - id: done
+        run: |
+          for a in nodered zigbee; do
+            m=$(sha256sum < $a/npm.json | cut -c1-16)
+            if [ "$(cat $a/npm-lock.from 2>/dev/null)" != "$m" ]; then
+              t=$(mktemp -d); cp $a/npm.json $t/package.json; (cd $t && npm install --package-lock-only --omit=dev --no-audit --no-fund); cp $t/package-lock.json $a/npm-lock.json; echo "$m" > $a/npm-lock.from; git add $a
+            fi
+          done
+          if ! git diff --cached --quiet; then git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com; git commit -qm "Packages of the JavaScript apps"; git push -q; fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  app:
+    needs: locks
+    strategy:
+      fail-fast: false
+      matrix:
+        computer: [ubuntu-24.04, ubuntu-24.04-arm]
+        apps: ["jellyfin", "gitea,code", "stirling,nodered", "octoprint,zigbee"]
+    runs-on: ${{ matrix.computer }}
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ needs.locks.outputs.sha }}", path: apps, persist-credentials: false }
+      - run: git clone -q --depth 1 https://github.com/VoidCloud-uk/VoidCloud
+      - name: Start a fresh Debian 13
+        run: |
+          printf 'FROM debian:13\nRUN apt-get update -q && apt-get install -qy systemd systemd-sysv dbus curl util-linux python3 openssh-client openssl iproute2 nftables smartmontools\nCMD ["/sbin/init"]\n' | docker build -q -t box -
+          mkdir -p store; cp -r apps/*/ apps/apps.json store/
+          docker run -d --name box --privileged --cgroupns=private --tmpfs /run --tmpfs /tmp -v "$PWD/VoidCloud:/src:ro" -v "$PWD/store:/store:ro" box
+          sleep 5; docker exec box systemctl is-system-running --wait || true
+      - name: Install VoidCloud with these apps
+        run: |
+          docker exec box sh -c 'mkdir -p /etc/systemd/system/voidcloud.service.d; printf "[Service]\nEnvironment=VOIDCLOUD_APPS=/store\n" > /etc/systemd/system/voidcloud.service.d/store.conf'
+          docker exec -w /src/server -e VOIDCLOUD_BY_HAND=1 box sh install.sh
+      - run: docker exec box python3 /src/tests/onbox.py /src/server --only=${{ matrix.apps }}

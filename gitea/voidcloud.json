@@ -1,0 +1,29 @@
+{
+ "title": "Gitea",
+ "about": "Your own GitHub, at home.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "armv7",
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 450,
+  "cores": 1
+ },
+ "clients": true,
+ "tool": "git",
+ "settings": [],
+ "store": {
+  "by": "The Gitea project",
+  "needs": "Only once, to get the program (115 MB)",
+  "memory": "About 150 MB",
+  "points": [
+   "Projects with history, issues, wikis and releases",
+   "Clone and push with your VoidCloud name and an app password",
+   "Copies of projects from GitHub that keep themselves current",
+   "Private or shared, for each project"
+  ]
+ }
+}

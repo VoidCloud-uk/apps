@@ -1,0 +1,30 @@
+{
+ "title": "OctoPrint",
+ "about": "Look after your 3D printer from anywhere at home.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "armv7",
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 900,
+  "cores": 1
+ },
+ "access": "admins",
+ "usb": "serial",
+ "tool": "pip",
+ "settings": [],
+ "store": {
+  "by": "Gina Häußge and friends",
+  "needs": "For its parts (120 MB) and plugins",
+  "memory": "About 200 MB",
+  "points": [
+   "Send prints over from your browser or slicer",
+   "Watch the print and its temperatures",
+   "Plug the printer into the USB port",
+   "Hundreds of plugins"
+  ]
+ }
+}

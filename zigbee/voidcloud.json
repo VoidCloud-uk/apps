@@ -1,0 +1,47 @@
+{
+ "title": "Zigbee2MQTT",
+ "about": "Your lights, switches and sensors, without their makers' boxes.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 900,
+  "cores": 1
+ },
+ "usb": "serial",
+ "tool": "mqtt",
+ "ports": [
+  {
+   "port": 1883,
+   "protocol": "tcp",
+   "name": "Messages for other programs"
+  }
+ ],
+ "settings": [
+  {
+   "key": "ADAPTER",
+   "label": "Kind of stick",
+   "help": "Leave it empty first. If the stick is not found: ember, zstack, deconz or zigate."
+  },
+  {
+   "key": "MQTT_PASSWORD",
+   "label": "Password for other programs",
+   "type": "password",
+   "help": "Opens port 1883 at home for programs such as Home Assistant. The name is home. Empty: closed."
+  }
+ ],
+ "store": {
+  "by": "Koen Kanters and friends",
+  "needs": "Only once, to get its parts (130 MB)",
+  "memory": "About 180 MB",
+  "points": [
+   "Thousands of devices from hundreds of makers",
+   "Needs a Zigbee stick in the USB port",
+   "Pair, name, group and update devices",
+   "Node-RED and Home Assistant can use them, if you set a password"
+  ]
+ }
+}

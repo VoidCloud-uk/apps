@@ -1,0 +1,26 @@
+{
+ "title": "Stirling PDF",
+ "about": "Everything you ever need to do with a PDF.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 1800,
+  "cores": 2
+ },
+ "settings": [],
+ "store": {
+  "by": "Stirling PDF",
+  "needs": "Only once, to get the program (320 MB)",
+  "memory": "700 MB to 1.2 GB",
+  "points": [
+   "Merge, split, turn, sign and shrink",
+   "PDF to pictures and back",
+   "Passwords on, and blacked out text",
+   "Your papers never leave your home"
+  ]
+ }
+}
