@@ -7,7 +7,9 @@ KEY = os.environ.get("VOIDCLOUD_KEY", "")
 
 def run(program, inner, look):
     """program: a subprocess.Popen that listens at inner, a port or the path of a socket. Ends when it ends."""
-    s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(("127.0.0.1", int(os.environ["PORT"]))); s.listen(64)
+    s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try: s.bind(("127.0.0.1", int(os.environ["PORT"]))); s.listen(64)
+    except OSError: program.kill(); program.wait(); raise  # or it would stand in the way of the next try
     def serve():
         while True:
             c, _ = s.accept(); threading.Thread(target=guest, args=(c, inner, look), daemon=True).start()

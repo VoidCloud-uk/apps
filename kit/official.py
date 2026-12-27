@@ -33,7 +33,7 @@ class Official:
             if self.alone: shutil.move(part, new / self.alone); (new / self.alone).chmod(0o755)
             elif self.unpack(part, new, self.only) != self.inside and self.inside: raise Stop(502, "what arrived is not the program it should be, so it was thrown away")
             for n, (folder, url, size, sum) in enumerate(self.also):
-                self.now["doing"] = "get"; self.load(part, url, size, sum, self.size + sum_of(self.also[:n])); self.now["doing"] = "unpack"; (new / folder).mkdir(); self.unpack(part, new / folder, re.compile("."))
+                self.now["doing"] = "get"; self.load(part, url, size, sum, self.size + sum_of(self.also[:n])); self.now["doing"] = "unpack"; (new / folder).mkdir(); self.unpack(part, new / folder, re.compile("."), True)
             if self.prepare: self.now["doing"] = "prepare"; self.prepare(new)
             olds = sorted((p for p in DATA.glob("program-*") if p != self.at), key=lambda p: p.stat().st_mtime)
             for d in self.carry:
@@ -49,12 +49,12 @@ class Official:
                 have += len(c); sign.update(c); f.write(c); self.now["done"] = before + min(have, size)
                 if have > size * 1.2: break
         if sum and sign.hexdigest() != sum: raise Stop(502, "what arrived is not the file it should be, so it was thrown away")
-    def unpack(self, part, to, only):
+    def unpack(self, part, to, only, loose=False):
         """Only plain files, and only below the folder. Returns the mark of everything in it: each name, size and content in turn."""
         mark, links = hashlib.sha256(), []
         with tarfile.open(part) as t:
             for m in t:
-                name = m.name.split("/", 1)[1] if "/" in m.name else ""
+                name = m.name.split("/", 1)[1] if "/" in m.name else m.name if loose else ""
                 if m.issym() and self.also and only.search(name) and re.fullmatch(r"[\w.+-]+", m.linkname): links.append((name, m.linkname)); continue  # a second name for a file next to it, as libraries have
                 if not m.isfile() or not name: continue
                 if name.startswith("/") or ".." in name.split("/"): raise Stop(502, "that file holds something odd, so it was thrown away")
@@ -68,19 +68,21 @@ class Official:
             p = to / name
             if ".." not in name.split("/") and not p.exists() and (p.parent / there).is_file(): p.symlink_to(there)
         return mark.hexdigest()
-    def work(self):
+    def work(self, wait=0):
+        time.sleep(wait)
         while True:
             try:
                 if not self.at.is_dir(): self.get()
                 self.now.update(doing="start", error=""); time.sleep(1.6)  # so the page hears it
-                self.go()
+                sys.stdout.flush(); os.execv(sys.executable, [sys.executable, *getattr(sys, "orig_argv", ["", "-u", "main.py"])[1:]])  # begins again from nothing: this page lets go of the port, and go() gets it
             except (Stop, OSError, tarfile.TarError, EOFError, KeyError, subprocess.SubprocessError) as e: self.now["error"] = str(e); print(f"could not get {self.title} going:", e, flush=True); time.sleep(30)
     def go(self): print(f"{self.title} {self.version}", flush=True); self.start(self.at)
     def run(self):
+        wait = 0
         if self.at.is_dir():
             try: self.go()
-            except (OSError, Stop, subprocess.SubprocessError) as e: print("could not start it:", e, flush=True)
-        threading.Thread(target=self.work, daemon=True).start(); self.app.run()
+            except (OSError, Stop, subprocess.SubprocessError) as e: print("could not start it:", e, flush=True); self.now.update(doing="start", error=str(e)); wait = 30
+        threading.Thread(target=self.work, args=(wait,), daemon=True).start(); self.app.run()
 
 def address():
     """Where people at home open this app: http://192.168.1.20:9005. Nothing is sent to find out."""

@@ -11,8 +11,10 @@ The ready-made apps of [VoidCloud](https://github.com/VoidCloud-uk/VoidCloud). E
 
 Raise `version` in an app's `voidcloud.json` when you change it, and boxes offer the update. After a change in `kit/`, raise it in every app. Only files directly in an app's folder reach the box.
 
+A push to any branch called `next` or `main` installs the big apps on fresh computers, starts them, and for games makes a world.
+
 How to make an app: [docs/MODULES.md](https://github.com/VoidCloud-uk/VoidCloud/blob/main/docs/MODULES.md). The tests are in the VoidCloud project: clone this one into it as `apps/`, then run `sh tests/run.sh`.
 
 ## Made by others
 
-FreshRSS, Kanboard, DokuWiki, ntfy and Navidrome are fetched from their makers when someone installs them, and only used if they are exactly the known version. Kiwix, Radicale and PHP come from Debian. `minecraft/cuberite.tar.gz` is [Cuberite](https://cuberite.org), under the Apache License 2.0. All of them belong to their makers and keep their own licences.
+Most apps are fetched from their makers when someone installs them: FreshRSS, Kanboard, DokuWiki, ntfy, Navidrome, Jellyfin, Gitea, code-server, Stirling PDF, Node-RED, OctoPrint, Zigbee2MQTT, TShock, Factorio, ttyd and the Linux systems, each only used if it is exactly the known version. Paper, Purpur, Fabric, Minecraft and games from Steam always come in their newest version. Kiwix, Radicale and PHP come from Debian. `minecraft/cuberite.tar.gz` is [Cuberite](https://cuberite.org), under the Apache License 2.0. All of them belong to their makers and keep their own licences.

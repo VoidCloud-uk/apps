@@ -70,7 +70,7 @@ class Game:
                 except OSError: os.close(mine); raise
                 finally: os.close(its)
                 self.since = time.time(); threading.Thread(target=self.listen, args=(self.p, open(mine, "rb", 0)), daemon=True).start()
-        except (Stop, OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError, tarfile.TarError, zipfile.BadZipFile) as e: self.why = f"It could not start: {e}"; print(repr(e), flush=True)
+        except (Stop, OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError, tarfile.TarError, zipfile.BadZipFile) as e: self.why = f"It could not start: {str(e) or type(e).__name__}"; print(repr(e), flush=True)
         finally: self.now = None
     def listen(self, p, screen):
         rest = b""
@@ -129,7 +129,7 @@ class Game:
     def copies(self): return [{"name": f.name, "at": int(f.stat().st_mtime), "size": f.stat().st_size} for f in sorted(COPIES.glob("*.zip"), key=lambda f: -f.stat().st_mtime)]
     def copy(self, why):
         COPIES.mkdir(exist_ok=True); files = self.held()
-        if not files: return
+        if not files: return False
         if sum(f.stat().st_size for f in files) > shutil.disk_usage(DATA).free - (1 << 30): raise Stop(507, "not enough space on the disk")
         name = COPIES / f"{time.strftime('%Y-%m-%d %H.%M.%S')} {why}.zip"; tmp = name.with_suffix(".part")
         try:
@@ -138,6 +138,7 @@ class Game:
             os.replace(tmp, name)
         finally: tmp.unlink(missing_ok=True)
         for old in self.copies()[8:]: (COPIES / old["name"]).unlink(missing_ok=True)
+        return True
     def clear(self):
         for w in self.worlds(self): shutil.rmtree(AT / w) if (AT / w).is_dir() else (AT / w).unlink(missing_ok=True)
         self.sized = [0, 0]
@@ -226,7 +227,8 @@ class Game:
         @on("POST", "/copies")
         def make(r):
             admin(r)
-            with self.pause("Copying the world"): self.copy("by hand")
+            with self.pause("Copying the world"):
+                if not self.copy("by hand"): raise Stop(409, "there is no world yet. This game makes it when the first person joins")
             return {"ok": True}
         @on("GET", "/copies/{name}")
         def fetch_copy(r, n): admin(r); return File(saved(n), n)
