@@ -1,0 +1,34 @@
+{
+ "title": "Terraria",
+ "about": "Dig, fight and build with friends.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 1800,
+  "cores": 2
+ },
+ "ports": [
+  {
+   "port": 7777,
+   "protocol": "tcp",
+   "name": "The game",
+   "outside": "ask"
+  }
+ ],
+ "settings": [],
+ "store": {
+  "by": "The TShock project",
+  "needs": "For the program (70 MB)",
+  "memory": "400 to 900 MB",
+  "points": [
+   "Works with the normal game on PC",
+   "Small, medium or large worlds",
+   "Password, commands and a copy every night",
+   "Friends from outside can join"
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "title": "Valheim",
+ "about": "A Viking world for up to ten.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 3800,
+  "cores": 2
+ },
+ "ports": [
+  {
+   "port": 2456,
+   "protocol": "udp",
+   "name": "The game",
+   "outside": "ask"
+  },
+  {
+   "port": 2457,
+   "protocol": "udp",
+   "name": "Finding the server",
+   "outside": "ask"
+  }
+ ],
+ "tool": "steam",
+ "settings": [],
+ "store": {
+  "by": "Iron Gate, through Steam",
+  "needs": "For the program (1.5 GB) and to find players",
+  "memory": "2 to 4 GB",
+  "points": [
+   "Newest version at every start",
+   "Xbox players can join with a code",
+   "A copy of the world every night",
+   "Friends from outside can join"
+  ]
+ }
+}

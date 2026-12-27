@@ -1,0 +1,33 @@
+{
+ "title": "Factorio",
+ "about": "Your factory keeps growing.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 1800,
+  "cores": 2
+ },
+ "ports": [
+  {
+   "port": 34197,
+   "protocol": "udp",
+   "name": "The game",
+   "outside": "ask"
+  }
+ ],
+ "settings": [],
+ "store": {
+  "by": "Wube Software",
+  "needs": "For the program (63 MB) and players' accounts",
+  "memory": "500 MB to 2 GB",
+  "points": [
+   "The makers' own server",
+   "Shows up by itself for players at home",
+   "Stops while nobody plays",
+   "A copy of the world every night"
+  ]
+ }
+}

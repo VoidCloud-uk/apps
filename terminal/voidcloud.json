@@ -1,0 +1,28 @@
+{
+ "title": "Terminal",
+ "about": "A command line in your browser.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "armv7",
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 0,
+  "cores": 1
+ },
+ "access": "admins",
+ "settings": [],
+ "store": {
+  "by": "ttyd, by Shuanglei Tao",
+  "needs": "Only once, to get the program (1.4 MB)",
+  "memory": "About 10 MB",
+  "points": [
+   "Works on every device",
+   "Log in to any computer at home with ssh",
+   "A closed room of its own: mistakes stay in it",
+   "Only admins can open it"
+  ]
+ }
+}

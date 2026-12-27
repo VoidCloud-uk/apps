@@ -1,0 +1,34 @@
+{
+ "title": "Palworld",
+ "about": "Catch, build and survive together.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 11500,
+  "cores": 4
+ },
+ "ports": [
+  {
+   "port": 8211,
+   "protocol": "udp",
+   "name": "The game",
+   "outside": "ask"
+  }
+ ],
+ "tool": "steam",
+ "settings": [],
+ "store": {
+  "by": "Pocketpair, through Steam",
+  "needs": "For the program (4 GB)",
+  "memory": "6 to 12 GB",
+  "points": [
+   "Newest version at every start",
+   "Up to 32 players",
+   "Choose what you lose when you die",
+   "A copy of the world every night"
+  ]
+ }
+}

@@ -1,12 +1,13 @@
 {
  "needs": "2.25.0",
- "front": ["jellyfin", "gitea", "freshrss", "kanboard", "dokuwiki", "ntfy", "navidrome", "minecraft", "wiki", "calendar", "books"],
+ "front": ["jellyfin", "gitea", "paper", "freshrss", "kanboard", "dokuwiki", "ntfy", "navidrome", "minecraft", "wiki", "calendar", "books"],
  "shelves": [
-  ["media", "Play, films and music", ["jellyfin", "navidrome", "minecraft", "tv", "torrents", "radio", "podcasts"]],
+  ["media", "Films and music", ["jellyfin", "navidrome", "tv", "torrents", "radio", "podcasts"]],
+  ["games", "Game servers", ["paper", "minecraft", "terraria", "factorio", "valheim", "palworld"]],
   ["daily", "Every day", ["freshrss", "kanboard", "dokuwiki", "stirling", "calendar", "books", "wiki", "household", "weather"]],
   ["files", "Files and sharing", ["netdrive", "website"]],
   ["home", "Your home", ["zigbee", "octoprint", "cameras"]],
-  ["make", "Code and automation", ["gitea", "code", "nodered"]],
+  ["make", "Code and automation", ["gitea", "code", "nodered", "terminal", "linux"]],
   ["network", "Your network", ["ntfy", "monitor", "adblock", "tailscale", "netbird", "vpn"]]
  ]
 }

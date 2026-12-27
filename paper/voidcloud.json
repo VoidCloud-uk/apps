@@ -1,0 +1,41 @@
+{
+ "title": "Minecraft Java",
+ "about": "The real thing, newest version, with plugins or mods.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 1800,
+  "cores": 2
+ },
+ "ports": [
+  {
+   "port": 25565,
+   "protocol": "tcp",
+   "name": "The game",
+   "outside": "ask"
+  },
+  {
+   "port": 19132,
+   "protocol": "udp",
+   "name": "Phones and consoles",
+   "outside": "ask"
+  }
+ ],
+ "settings": [],
+ "store": {
+  "by": "Paper, Purpur, Fabric or Mojang",
+  "needs": "For the program (150 MB) and players' accounts",
+  "memory": "1.5 to 5 GB",
+  "points": [
+   "Paper, Purpur, Fabric or Mojang's own server",
+   "Any version from 1.21 to the newest",
+   "Plugins and mods, added from the browser",
+   "Phones and consoles can join too, through Geyser",
+   "A copy of the world every night"
+  ]
+ }
+}

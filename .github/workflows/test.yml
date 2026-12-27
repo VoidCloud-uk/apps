@@ -3,6 +3,7 @@ on:
   push:
     branches: [main, next]
   workflow_dispatch:
+concurrency: { group: "test-${{ github.ref }}", cancel-in-progress: true }
 permissions:
   contents: write
 jobs:
@@ -30,11 +31,14 @@ jobs:
       fail-fast: false
       matrix:
         computer: [ubuntu-24.04, ubuntu-24.04-arm]
-        apps: ["jellyfin", "gitea,code", "stirling,nodered", "octoprint,zigbee"]
+        apps: ["jellyfin,gitea", "code,stirling", "nodered,octoprint,zigbee", "paper,terraria", "terminal,linux"]
+        include:  # these only exist for ordinary PCs
+          - { computer: ubuntu-24.04, apps: "factorio,valheim" }
+          - { computer: ubuntu-24.04, apps: "palworld" }
     runs-on: ${{ matrix.computer }}
     permissions:
       contents: read
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
         with: { ref: "${{ needs.locks.outputs.sha }}", path: apps, persist-credentials: false }
@@ -42,6 +46,7 @@ jobs:
       - name: Start a fresh Debian 13
         run: |
           printf 'FROM debian:13\nRUN apt-get update -q && apt-get install -qy systemd systemd-sysv dbus curl util-linux python3 openssh-client openssl iproute2 nftables smartmontools\nCMD ["/sbin/init"]\n' | docker build -q -t box -
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; [ ! -e /dev/kvm ] || sudo chmod 666 /dev/kvm
           mkdir -p store; cp -r apps/*/ apps/apps.json store/
           docker run -d --name box --privileged --cgroupns=private --tmpfs /run --tmpfs /tmp -v "$PWD/VoidCloud:/src:ro" -v "$PWD/store:/store:ro" box
           sleep 5; docker exec box systemctl is-system-running --wait || true

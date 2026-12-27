@@ -1,0 +1,71 @@
+{
+ "title": "Linux systems",
+ "about": "Whole Debian or Ubuntu computers inside this one.",
+ "version": 1,
+ "one": true,
+ "machines": [
+  "arm64",
+  "x86_64"
+ ],
+ "computer": {
+  "memory": 3800,
+  "cores": 2
+ },
+ "ports": [
+  {
+   "port": 2201,
+   "protocol": "tcp",
+   "name": "SSH of system 1"
+  },
+  {
+   "port": 2202,
+   "protocol": "tcp",
+   "name": "SSH of system 2"
+  },
+  {
+   "port": 2203,
+   "protocol": "tcp",
+   "name": "SSH of system 3"
+  },
+  {
+   "port": 2204,
+   "protocol": "tcp",
+   "name": "SSH of system 4"
+  },
+  {
+   "port": 8201,
+   "protocol": "tcp",
+   "name": "Web page of system 1"
+  },
+  {
+   "port": 8202,
+   "protocol": "tcp",
+   "name": "Web page of system 2"
+  },
+  {
+   "port": 8203,
+   "protocol": "tcp",
+   "name": "Web page of system 3"
+  },
+  {
+   "port": 8204,
+   "protocol": "tcp",
+   "name": "Web page of system 4"
+  }
+ ],
+ "access": "admins",
+ "tool": "qemu",
+ "kvm": true,
+ "settings": [],
+ "store": {
+  "by": "QEMU, Debian and Ubuntu",
+  "needs": "For each system once (350 to 600 MB)",
+  "memory": "What you give each system",
+  "points": [
+   "Ready in about a minute",
+   "A terminal in your browser",
+   "Try things, break them, delete them",
+   "Up to four, with their own memory and disk"
+  ]
+ }
+}
