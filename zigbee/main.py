@@ -1,5 +1,5 @@
 """Zigbee2MQTT (zigbee2mqtt.io, GPL) with its own Mosquitto. It needs a Zigbee stick in the USB port."""
-import json, os, subprocess, sys, threading, time
+import json, os, subprocess, sys, time
 from kit import DATA
 from official import NodeApp, node_env, secret
 D = DATA / "zigbee"
@@ -12,7 +12,7 @@ def start(at):
     D.mkdir(exist_ok=True); f = D / "configuration.yaml"; stick = os.environ.get("USB_DEVICE", "")
     if not stick:
         app.now.update(doing="usb"); print("Waiting for a Zigbee stick. Plug it in, then choose it under Settings, USB", flush=True)
-        while True: time.sleep(3600)  # choosing the stick starts this app again
+        app.app.run()  # our page says so. Choosing the stick starts this app again
     if not f.exists(): f.write_text(json.dumps({"version": 5, "homeassistant": {"enabled": False}, "mqtt": {"server": "mqtt://127.0.0.1:1883", "base_topic": "zigbee2mqtt"}, "serial": {}, "advanced": {"network_key": "GENERATE", "pan_id": "GENERATE", "ext_pan_id": "GENERATE", "log_output": ["console"]}, "frontend": {"enabled": True}}))
     b = broker(); env = {**node_env(at), "ZIGBEE2MQTT_DATA": str(D), "ZIGBEE2MQTT_CONFIG_MQTT_USER": "zigbee2mqtt", "ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD": secret("broker"), "ZIGBEE2MQTT_CONFIG_SERIAL_PORT": stick, "ZIGBEE2MQTT_CONFIG_FRONTEND_HOST": "127.0.0.1", "ZIGBEE2MQTT_CONFIG_FRONTEND_PORT": os.environ["PORT"], "Z2M_WATCHDOG": "default"}
     if a := os.environ.get("ADAPTER", ""): env["ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER"] = a
