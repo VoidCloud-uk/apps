@@ -1,7 +1,7 @@
 name: Test
 on:
   push:
-    branches: [main, next]
+    branches: [main, next, try]  # on try, a line like "only: paper,terraria" in the message tests just those
   workflow_dispatch:
 concurrency: { group: "test-${{ github.ref }}", cancel-in-progress: true }
 permissions:
@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       sha: ${{ steps.done.outputs.sha }}
+      jobs: ${{ steps.pick.outputs.jobs }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -25,16 +26,21 @@ jobs:
           done
           if ! git diff --cached --quiet; then git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com; git commit -qm "Packages of the JavaScript apps"; git push -q; fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - id: pick
+        env: { SAID: "${{ github.event.head_commit.message }}" }
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'E'
+          import json, os, re
+          pc, arm = "ubuntu-24.04", "ubuntu-24.04-arm"; all_ = ["jellyfin,gitea", "code,stirling", "nodered,octoprint,zigbee", "paper,terraria", "terminal,linux"]; only_pc = ["factorio,valheim", "palworld"]
+          m = re.search(r"^only: *([a-z,]+)", os.environ["SAID"], re.M) if os.environ["GITHUB_REF_NAME"] == "try" else None
+          print("jobs=" + json.dumps([{"computer": c, "apps": a} for a in ([m[1]] if m else all_) for c in (pc, arm)] + [{"computer": pc, "apps": a} for a in ([] if m else only_pc)]))
+          E
   app:
     needs: locks
     strategy:
       fail-fast: false
       matrix:
-        computer: [ubuntu-24.04, ubuntu-24.04-arm]
-        apps: ["jellyfin,gitea", "code,stirling", "nodered,octoprint,zigbee", "paper,terraria", "terminal,linux"]
-        include:  # these only exist for ordinary PCs
-          - { computer: ubuntu-24.04, apps: "factorio,valheim" }
-          - { computer: ubuntu-24.04, apps: "palworld" }
+        include: ${{ fromJSON(needs.locks.outputs.jobs) }}
     runs-on: ${{ matrix.computer }}
     permissions:
       contents: read
