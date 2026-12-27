@@ -18,3 +18,7 @@ How to make an app: [docs/MODULES.md](https://github.com/VoidCloud-uk/VoidCloud/
 ## Made by others
 
 Most apps are fetched from their makers when someone installs them: FreshRSS, Kanboard, DokuWiki, ntfy, Navidrome, Jellyfin, Gitea, code-server, Stirling PDF, Node-RED, OctoPrint, Zigbee2MQTT, TShock, Factorio, ttyd and the Linux systems, each only used if it is exactly the known version. Paper, Purpur, Fabric, Minecraft and games from Steam always come in their newest version. Kiwix, Radicale and PHP come from Debian. `minecraft/cuberite.tar.gz` is [Cuberite](https://cuberite.org), under the Apache License 2.0. All of them belong to their makers and keep their own licences.
+
+## Licence
+
+[MIT](LICENSE), for everything here except `minecraft/cuberite.tar.gz` and the programs named under "Made by others".
